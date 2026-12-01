@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#203b35">
+<title>Пам’ятки України XIV–XVI ст. — тренажер НМТ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--green:#284c40;--gold:#bd9657;--paper:#f5f0e5;--ink:#24332e;--muted:#758078}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+main{max-width:790px;margin:auto;padding:24px 18px 45px}
+header{text-align:center;padding:18px 0 25px}
+.eyebrow{font:600 11px system-ui;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.02;margin:16px 0 12px}
+.subtitle{font:15px/1.5 system-ui;color:var(--muted)}
+.panel{background:#fffdf8;border:1px solid #e5ddce;border-radius:22px;padding:22px;box-shadow:0 8px 28px rgba(45,55,45,.045)}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;font:13px system-ui;color:var(--muted)}
+.progress{height:7px;background:#e9e3d7;border-radius:10px;margin:16px 0 22px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--gold);transition:width .3s}
+.category{font:700 11px system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#8b7045}
+h2{font-size:27px;line-height:1.15;margin:12px 0}
+.question{font:16px/1.55 system-ui;color:#53615b;margin:12px 0 20px}
+.options{display:grid;gap:10px}
+.option{width:100%;text-align:left;padding:14px 15px;border:1px solid #ded8cb;border-radius:13px;background:white;color:var(--ink);font:15px/1.4 system-ui;cursor:pointer;transition:.15s}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#e3eee5;border-color:#50816a}
+.option.wrong{background:#f8e7e2;border-color:#bd6a55}
+.flip-wrap{perspective:1000px;margin:10px 0 18px}
+.flip-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr);transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.flip-card.flipped{transform:rotateY(180deg)}
+.flip-face{position:relative;grid-area:1/1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:18px;background:#f0ede4;display:flex;flex-direction:column;justify-content:center}
+.card-photo{display:block;flex:0 0 205px;width:100%;height:205px;object-fit:cover;border-radius:12px;margin:0 0 13px;background:#e4dfd4}
+.photo-credit{font:10px/1.4 system-ui;color:var(--muted);margin:-5px 0 12px}
+.photo-credit a{color:inherit}
+.flip-back{transform:rotateY(180deg);background:#e8eee6;border:1px solid #cbd9cc}
+.flip-back strong{font:700 11px system-ui;letter-spacing:1px;text-transform:uppercase;color:#54745e}
+.flip-back p{font:14px/1.6 system-ui;margin:10px 0 0}
+.flip-hint{font:12px system-ui;color:var(--muted);text-align:center;margin:0 0 12px}
+.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+button.primary,button.secondary{border:0;border-radius:13px;padding:14px 18px;font:600 14px system-ui;cursor:pointer}
+button.primary{background:var(--green);color:white;flex:1}
+button.secondary{background:#e9e3d7;color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.stats{display:flex;justify-content:space-between;gap:8px;margin:18px 0;font:12px system-ui;color:var(--muted)}
+.stat strong{display:block;font-size:21px;color:var(--green)}
+.screen{display:none}.screen.active{display:block}
+.result{text-align:center;padding:25px 10px}
+.result .score{font-size:65px;color:var(--green);margin:12px}
+.result p{font:15px/1.6 system-ui;color:var(--muted)}
+.note{font:12px/1.5 system-ui;color:var(--muted);margin-top:14px}
+footer{text-align:center;margin-top:25px;font:12px system-ui;color:var(--muted)}
+@media(max-width:440px){main{padding:14px 12px 35px}.panel{padding:16px}h2{font-size:24px}.card-photo{height:180px;flex-basis:180px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">Історична інтерактивна колекція · НМТ</div>
+ <h1>Пам’ятки України<br>XIV–XVI ст.</h1>
+ <div class="subtitle">Архітектура, фортифікація, книжкова культура та мистецтво</div>
+</header>
+<section id="intro" class="screen active panel">
+ <div class="category">Навчальний тренажер</div>
+ <h2>Перевір, чи впізнаєш пам’ятки</h2>
+ <p class="question">15 завдань у форматі НМТ: визначай пам’ятку, її призначення, час створення та історичний контекст. Після кожної відповіді відкриється коротке пояснення.</p>
+ <div class="stats">
+  <div class="stat"><strong>15</strong>завдань</div>
+  <div class="stat"><strong>4</strong>варіанти відповіді</div>
+  <div class="stat"><strong>∞</strong>повторення</div>
+ </div>
+ <button class="primary" onclick="startGame(false)">Розпочати тест</button>
+ <div class="note">Порада: звертай увагу не лише на назву, а й на століття, місце та функцію пам’ятки.</div>
+ <footer>Навчальний проєкт для підготовки до НМТ з історії України</footer>
+</section>
+<section id="game" class="screen panel">
+ <div class="topline"><span id="counter">Завдання 1 із 15</span><span id="score">Правильно: 0</span></div>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="flip-wrap">
+  <div class="flip-card" id="flipCard">
+   <div class="flip-face">
+    <img class="card-photo" id="cardPhoto" alt="">
+    <div class="photo-credit" id="photoCredit"></div>
+    <div class="category" id="category"></div>
+    <h2 id="title"></h2>
+    <div class="question" id="question"></div>
+   </div>
+   <div class="flip-face flip-back">
+    <strong>Історична довідка</strong>
+    <p id="answerText"></p>
+   </div>
+  </div>
+ </div>
+ <div class="flip-hint" id="flipHint">Обери відповідь — картка перевернеться й відкриє пояснення</div>
+ <div class="options" id="options"></div>
+ <div class="actions"><button class="primary" id="next" disabled onclick="nextCard()">Наступне завдання →</button></div>
+</section>
+<section id="result" class="screen panel result">
+ <div class="category">Тренування завершено</div>
+ <h2>Твій результат</h2>
+ <div class="score" id="finalScore">0/15</div>
+ <p id="resultText"></p>
+ <button class="primary" onclick="startGame(false)">Пройти ще раз</button>
+ <button class="secondary" id="mistakesButton" onclick="startGame(true)" style="margin-top:12px;width:100%">Повторити помилки</button>
+</section>
+<footer>Пам’ятай: для НМТ важливо пов’язувати пам’ятку з епохою та історичним явищем.</footer>
+</main>
+<script>
+const cards = [
+{c:"Фортифікаційна архітектура",t:"Верхній замок у Луцьку",q:"Який замок Волині пов’язаний із князем Любартом і став одним із головних осередків з’їзду європейських монархів 1429 року?",a:["Верхній замок у Луцьку","Кам’янець-Подільський замок","Острозький замок","Хотинська фортеця"],correct:0,e:"Верхній замок у Луцьку, відомий як замок Любарта, формувався в XIV столітті. У 1429 році в Луцьку відбувся з’їзд монархів і правителів Центрально-Східної Європи. Пам’ятка пов’язана з історією Волинського князівства та Великого князівства Литовського.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lutsk_Castle.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Lubart%27s_Castle"},
+{c:"Фортифікаційна архітектура",t:"Кам’янець-Подільська фортеця",q:"Яка фортеця Поділля захищала важливий шлях через каньйон річки Смотрич і стала символом міста Кам’янець-Подільський?",a:["Кам’янець-Подільська фортеця","Білгород-Дністровська фортеця","Луцький Верхній замок","Генуезька фортеця в Судаку"],correct:0,e:"Кам’янець-Подільська фортеця розташована на скелястому півострові, оточеному каньйоном Смотрича. Її укріплення розбудовували впродовж середньовіччя, зокрема в XIV–XVI століттях; вона контролювала важливі шляхи Поділля.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Kamianets-Podilskyi_Castle.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Kamianets-Podilskyi_Castle"},
+{c:"Фортифікаційна архітектура",t:"Хотинська фортеця",q:"Яка фортеця на Дністрі була важливим оборонним пунктом на межі Буковини й Поділля та неодноразово переходила під контроль різних держав?",a:["Хотинська фортеця","Острозький замок","Луцький замок","Мукачівський замок"],correct:0,e:"Хотинська фортеця стоїть на правому березі Дністра. Її укріплення розбудовували в різні періоди, зокрема в XIV–XVI століттях. Фортеця контролювала переправу та стратегічний дністровський шлях.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Khotyn_Fortress.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Khotyn_Fortress"},
+{c:"Фортифікаційна архітектура",t:"Генуезька фортеця в Судаку",q:"Яка пам’ятка Криму пов’язана з генуезькими колоніями та спорудженням оборонних укріплень у XIV–XV століттях?",a:["Генуезька фортеця в Судаку","Чуфут-Кале","Бахчисарайський палац","Аккерманська фортеця"],correct:0,e:"Генуезька фортеця в Судаку — комплекс укріплень, який генуезці розбудовували в XIV–XV століттях. Вона нагадує про торговельну й політичну присутність Генуї в Криму. У 1475 році османи захопили генуезькі володіння в Криму.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Sudak_fortress.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Sudak_Fortress"},
+{c:"Сакральна архітектура",t:"Вірменський собор у Львові",q:"У якому місті розташований собор XIV століття, споруджений для вірменської громади та пов’язаний з архітектором Дорінгом?",a:["У Львові","У Києві","У Луцьку","У Кам’янці-Подільському"],correct:0,e:"Вірменський собор Успіння Пресвятої Богородиці у Львові закладено 1363 року. Він є свідченням багатокультурного характеру середньовічного Львова та ролі вірменської громади в міському житті.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Armenian_Cathedral,_Lviv.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Armenian_Cathedral,_Lviv"},
+{c:"Сакральна архітектура",t:"Покровська церква в Сутківцях",q:"Яка споруда Поділля поєднує функції храму й оборонної будівлі та має незвичний вигляд фортеці з бійницями?",a:["Покровська церква в Сутківцях","Вірменський собор у Львові","Успенська церква у Львові","Церква Святого Духа в Потеличі"],correct:0,e:"Покровська церква в Сутківцях — унікальна оборонна храмова споруда XV століття. Її масивні стіни, башти та бійниці поєднували релігійну й захисну функції. Це характерний приклад оборонного храму Поділля.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Pokrovska_church_Sutkivtsi.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Pokrovska_church_in_Sutkivtsi"},
+{c:"Дерев’яна архітектура",t:"Церква Святого Духа в Потеличі",q:"Яка дерев’яна церква Львівщини датується 1502 роком і є пам’яткою традиційного українського дерев’яного храмобудування?",a:["Церква Святого Духа в Потеличі","Церква Святого Юра в Дрогобичі","Троїцька церква в Жовкві","Церква Різдва Богородиці в Нижньому Вербіжі"],correct:0,e:"Церква Зіслання Святого Духа в Потеличі датується 1502 роком. Вона є однією з найдавніших дерев’яних церков України, зберігає традиції дерев’яної сакральної архітектури та настінного малярства.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_the_Holy_Spirit,_Potelych.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Church_of_the_Holy_Spirit,_Potelych"},
+{c:"Міська архітектура",t:"Ансамбль Успенської церкви у Львові",q:"Який архітектурний ансамбль Львова об’єднує Успенську церкву, каплицю Трьох Святителів і вежу Корнякта?",a:["Ансамбль Руської (Волоської) вулиці","Ансамбль площі Ринок","Комплекс Високого замку","Ансамбль Вірменської вулиці"],correct:0,e:"Ансамбль Успенської церкви — визначна пам’ятка Львова XVI–XVII століть. До нього належать Успенська церква, каплиця Трьох Святителів і вежа Корнякта. Він пов’язаний із діяльністю православного Львівського братства.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Assumption_Church_Lviv.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Assumption_Church_(Lviv)"},
+{c:"Міська архітектура",t:"Вежа Корнякта",q:"Який елемент ансамблю Успенської церкви у Львові спорудили коштом грецького купця Костянтина Корнякта в 1570-х роках?",a:["Вежу-дзвіницю Корнякта","Каплицю Боїмів","Чорну кам’яницю","Вежу міської ратуші"],correct:0,e:"Вежу Корнякта збудували в 1572–1578 роках коштом львівського мецената Костянтина Корнякта. Вона стала дзвіницею Успенської церкви й одним із найвиразніших елементів ренесансного Львова.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Korniakt_Tower_Lviv.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Korniakt_Tower"},
+{c:"Книжкова культура",t:"Пересопницьке Євангеліє",q:"Яка рукописна пам’ятка створювалася в 1556–1561 роках і стала одним із найвизначніших творів староукраїнської книжної мови?",a:["Пересопницьке Євангеліє","Острозька Біблія","Остромирове Євангеліє","Ізборник Святослава"],correct:0,e:"Пересопницьке Євангеліє створене в 1556–1561 роках у Пересопницькому монастирі на Волині. Це визначна рукописна пам’ятка, у мові якої відчутні українські народнорозмовні елементи. На ній складають присягу президенти України.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Peresopnytsia_Gospel.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Peresopnytsia_Gospel"},
+{c:"Книжкова культура",t:"Апостол Івана Федорова",q:"Яка книга, надрукована у Львові 1574 року Іваном Федоровим, вважається першою точно датованою друкованою книгою на українських землях?",a:["«Апостол»","«Буквар»","«Острозька Біблія»","«Пересопницьке Євангеліє»"],correct:0,e:"Львівський «Апостол» 1574 року надрукував Іван Федоров. Це перша точно датована друкована книга на українських землях. Того ж року у Львові він видав також «Буквар».",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Apostol_1574.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:1574_Apostol"},
+{c:"Книжкова культура",t:"Острозька Біблія",q:"Чим уславилася Острозька Біблія, надрукована 1581 року?",a:["Це перше повне друковане видання Біблії церковнослов’янською мовою","Це перша рукописна книга Русі","Це перший український літопис","Це перша книга, надрукована у Львові"],correct:0,e:"Острозька Біблія 1581 року — перше повне друковане видання Біблії церковнослов’янською мовою. Її підготовку й друк здійснили в Острозі за підтримки князя Василя-Костянтина Острозького та за участю Івана Федорова.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Ostroh_Bible.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Ostroh_Bible"},
+{c:"Освіта та книгодрукування",t:"Острозька академія",q:"Який освітній осередок, заснований князем Василем-Костянтином Острозьким у 1576 році, став важливим центром православної освіти й книжної культури?",a:["Острозька академія","Києво-Могилянська академія","Львівський університет","Київська братська школа"],correct:0,e:"Острозький культурно-освітній осередок сформувався в останній чверті XVI століття. Заснування Острозької академії традиційно датують 1576 роком. Тут розвивали освіту, переклад, полемічну літературу та книгодрукування.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Ostroh_Academy.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Ostroh_Academy"},
+{c:"Мистецтво",t:"Львівська ренесансна архітектура",q:"Який архітектурний стиль набув поширення у Львові в другій половині XVI століття та помітний у спорудах ансамблю Успенської церкви?",a:["Ренесанс","Романський стиль","Готика раннього середньовіччя","Візантійський стиль"],correct:0,e:"У другій половині XVI століття Львів став одним із центрів ренесансної архітектури на українських землях. На неї впливали італійські майстри, місцеві традиції та багатокультурне міське середовище.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lviv_Uspenska_Church_ensemble.jpg?width=1200",source:"https://commons.wikimedia.org/wiki/Category:Renaissance_architecture_in_Lviv"}
+];
+let deck=[],index=0,score=0,missed=[],answered=false;
+function showScreen(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});document.getElementById(id).classList.add("active")}
+function shuffle(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));let t=a[i];a[i]=a[j];a[j]=t}return a}
+function startGame(onlyMistakes){deck=shuffle(onlyMistakes?missed:cards);if(!deck.length){deck=shuffle(cards)}index=0;score=0;missed=[];answered=false;showScreen("game");renderCard()}
+function renderCard(){
+ answered=false;let item=deck[index];
+ document.getElementById("counter").textContent="Завдання "+(index+1)+" із "+deck.length;
+ document.getElementById("score").textContent="Правильно: "+score;
+ document.getElementById("bar").style.width=(index/deck.length*100)+"%";
+ document.getElementById("category").textContent=item.c;
+ document.getElementById("title").textContent=item.t;
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("answerText").textContent=item.e;
+ let photo=document.getElementById("cardPhoto"),credit=document.getElementById("photoCredit");
+ photo.style.display="block";photo.src=item.img||"";photo.alt=item.t;
+ photo.onerror=function(){photo.style.display="none"};
+ credit.innerHTML=item.source?'Джерело зображення: <a href="'+item.source+'" target="_blank" rel="noopener">Wikimedia Commons</a>':"";
+ document.getElementById("flipCard").classList.remove("flipped");
+ document.getElementById("flipHint").textContent="Обери відповідь — картка перевернеться й відкриє пояснення";
+ document.getElementById("next").disabled=true;
+ let options=document.getElementById("options");options.innerHTML="";
+ let order=shuffle(item.a.map(function(label,i){return {label:label,correct:i===item.correct}}));
+ order.forEach(function(opt){
+  let b=document.createElement("button");b.className="option";b.textContent=opt.label;
+  b.onclick=function(){chooseAnswer(b,opt.correct,order)};
+  options.appendChild(b);
+ });
+}
+function chooseAnswer(button,isCorrect,order){
+ if(answered)return;answered=true;
+ if(isCorrect)score++;else missed.push(deck[index]);
+ document.querySelectorAll(".option").forEach(function(b){b.disabled=true});
+ let item=deck[index];
+ let correctLabel=item.a[item.correct];
+ document.querySelectorAll(".option").forEach(function(b){if(b.textContent===correctLabel)b.classList.add("correct")});
+ if(!isCorrect)button.classList.add("wrong");
+ document.getElementById("score").textContent="Правильно: "+score;
+ document.getElementById("flipCard").classList.add("flipped");
+ document.getElementById("flipHint").textContent=isCorrect?"Вірно! Переглянь історичне пояснення.":"Цього разу не зовсім. Запам’ятай правильну відповідь і контекст.";
+ document.getElementById("next").disabled=false;
+ document.getElementById("next").textContent=index===deck.length-1?"Побачити результат":"Наступне завдання →";
+}
+function nextCard(){if(!answered)return;index++;if(index<deck.length){renderCard()}else{showResult()}}
+function showResult(){
+ showScreen("result");document.getElementById("bar").style.width="100%";
+ document.getElementById("finalScore").textContent=score+"/"+deck.length;
+ let pct=Math.round(score/deck.length*100),msg="";
+ if(pct>=90)msg="Чудовий результат! Ти добре орієнтуєшся в пам’ятках XIV–XVI століть.";
+ else if(pct>=70)msg="Гарний результат. Повтори кілька пам’яток і зверни увагу на їхні дати та призначення.";
+ else if(pct>=50)msg="Є хороша основа. Варто ще раз пройти картки й пов’язати пам’ятки з регіонами та історичними подіями.";
+ else msg="Це діагностика, а не вирок. Переглянь пояснення та повтори тренажер — так знання закріпляться.";
+ document.getElementById("resultText").textContent=msg+" Помилок для повторення: "+missed.length+".";
+ document.getElementById("mistakesButton").style.display=missed.length?"block":"none";
+ document.getElementById("mistakesButton").textContent="Повторити помилки ("+missed.length+")";
+}
+if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand()}
+</script>
+</body>
+</html>
