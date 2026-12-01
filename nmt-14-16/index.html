@@ -131,8 +131,6 @@ function renderCard(){
  document.getElementById("counter").textContent="Завдання "+(index+1)+" із "+deck.length;
  document.getElementById("score").textContent="Правильно: "+score;
  document.getElementById("bar").style.width=(index/deck.length*100)+"%";
- document.getElementById("category").textContent=item.c;
- document.getElementById("title").textContent=item.t;
  document.getElementById("question").textContent=item.q;
  document.getElementById("answerText").textContent=item.e;
  let photo=document.getElementById("cardPhoto"),credit=document.getElementById("photoCredit");
