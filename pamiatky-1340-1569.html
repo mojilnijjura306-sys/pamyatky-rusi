@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Пам’ятки 1340–1569</title>
+<style>
+/* Тема 5: 13 пам'яток програми НМТ. Три вкладки: картки (фото як на тесті → перевертаєш), тест у форматі НМТ (А–Г), пари-пастки. Стиль — як в інших тренажерах цього репозиторію. */
+:root {
+  --paper: #F4EFE3; --sheet: #FFFDF8; --ink: #23312C; --muted: #6B776F; --line: #E2D9C7;
+  --green: #284C40; --on-green: #FFFFFF; --gold: #A9803F; --gold-soft: #EFE5D1;
+  --face: #EFEBE1; --back: #E6EEE6; --back-line: #C6D7C8; --back-ink: #4D6E58;
+  --ok: #E2EEE4; --ok-line: #4F8068; --bad: #F7E5DF; --bad-line: #B86650; --track: #E7E0D2;
+  --photo: #2A2F2C;
+  --display: Georgia, 'Times New Roman', serif; --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121A17; --sheet: #18231F; --ink: #E6ECE7; --muted: #9DAAA2; --line: #2B3A34;
+  --green: #4E8C76; --on-green: #FFFFFF; --gold: #D2AE6C; --gold-soft: #2E2819;
+  --face: #1F2B27; --back: #1C2E26; --back-line: #2F4A3D; --back-ink: #9CC8AC;
+  --ok: #183A2B; --ok-line: #5FA884; --bad: #3D1F19; --bad-line: #D98670; --track: #2B3A34; --photo: #0D1311; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #121A17; --sheet: #18231F; --ink: #E6ECE7; --muted: #9DAAA2; --line: #2B3A34;
+  --green: #4E8C76; --on-green: #FFFFFF; --gold: #D2AE6C; --gold-soft: #2E2819;
+  --face: #1F2B27; --back: #1C2E26; --back-line: #2F4A3D; --back-ink: #9CC8AC;
+  --ok: #183A2B; --ok-line: #5FA884; --bad: #3D1F19; --bad-line: #D98670; --track: #2B3A34; --photo: #0D1311; color-scheme: dark; }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); }
+main { max-width: 860px; margin: 0 auto; padding-block: 24px 44px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px }
+header { text-align: center; padding-block: 12px 6px }
+.eyebrow { font: 600 11px var(--body); letter-spacing: .2em; color: var(--gold); text-transform: uppercase }
+h1 { font-family: var(--display); font-size: clamp(32px, 7.5vw, 52px); line-height: 1.02; margin: 14px 0 10px; text-wrap: balance }
+.subtitle { font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 60ch; margin: 0 auto }
+.panel { background: var(--sheet); border: 1px solid var(--line); border-radius: 20px; padding: 22px; min-width: 0 }
+h2 { font-family: var(--display); font-size: 25px; line-height: 1.15; margin: 4px 0 10px; text-wrap: balance }
+.lead { font-size: 15px; line-height: 1.55; color: var(--muted); margin: 0 0 16px }
+button { font: inherit; color: inherit }
+.primary, .secondary { border: 0; border-radius: 13px; padding: 14px 18px; font-weight: 600; font-size: 15px; cursor: pointer; width: 100% }
+.primary { background: var(--green); color: var(--on-green) }
+.secondary { background: var(--gold-soft); color: var(--ink) }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); padding-block: 8px }
+.tabs button { border: 1px solid var(--line); background: var(--sheet); border-radius: 12px; padding: 11px 8px; font-size: 14.5px; cursor: pointer; font-weight: 600 }
+.tabs button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-green) }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); margin: 0 0 14px }
+.legend span { display: inline-flex; align-items: center; gap: 5px }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px }
+.flip { perspective: 1100px; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; width: 100%; min-width: 0 }
+.flip-card { display: grid; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1) }
+.flip[aria-pressed="true"] .flip-card { transform: rotateY(180deg) }
+.face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; overflow: hidden; background: var(--face); border: 1px solid var(--line); display: flex; flex-direction: column }
+.face.back { transform: rotateY(180deg); background: var(--back); border-color: var(--back-line); padding: 14px 15px; gap: 7px }
+.ph { position: relative; min-height: 210px; flex: 1; background: var(--photo) }
+.ph img { position: absolute; inset: 0 }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.08) }
+.ph .desc { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 18px; color: #EDE6D6; font-family: var(--display); font-size: 16.5px; line-height: 1.45; text-align: center; font-style: italic }
+.num { position: absolute; left: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%; background: var(--sheet); color: var(--ink); font: 700 15px var(--body); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.3) }
+.front-foot { padding: 11px 14px; font-size: 13.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px }
+.front-foot b { color: var(--ink) }
+.back h3 { font-family: var(--display); font-size: 19px; line-height: 1.2; margin: 0; text-wrap: balance }
+.back .date { font-weight: 700; color: #A23B2A; font-size: 14.5px }
+:root[data-theme="dark"] .back .date { color: #E59A86 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .back .date { color: #E59A86 } }
+.st { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; width: fit-content }
+.back p { margin: 0; font-size: 13.5px; line-height: 1.45 }
+.back p b { font: 700 10.5px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--back-ink); margin-right: 4px }
+.back .trap { background: var(--bad); border-radius: 10px; padding: 7px 9px }
+.credit { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: auto }
+.credit a { color: inherit }
+.hint { font-size: 12.5px; color: var(--muted); text-align: center; margin: 12px 0 0 }
+/* test */
+.topline { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
+.progress { height: 7px; background: var(--track); border-radius: 10px; margin: 12px 0 16px; overflow: hidden }
+.progress div { height: 100%; width: 0; background: var(--gold); transition: width .3s }
+.qph { height: min(58vw, 380px); border-radius: 14px; overflow: hidden; background: var(--photo); position: relative; margin: 0 0 14px }
+.qph img { width: 100%; height: 100%; object-fit: contain; display: block; filter: grayscale(1) contrast(1.08) }
+.qph .desc { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 22px; color: #EDE6D6; font-family: var(--display); font-size: clamp(16px, 4.2vw, 20px); line-height: 1.5; text-align: center; font-style: italic }
+.qtext { font-family: var(--display); font-size: 21px; margin: 0 0 12px; line-height: 1.25 }
+.options { display: grid; gap: 10px }
+.option { width: 100%; text-align: left; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--sheet); font-size: 15px; line-height: 1.4; cursor: pointer; display: flex; gap: 10px; align-items: baseline }
+.option .l { font-family: var(--display); font-weight: 700; color: var(--gold); min-width: 1.2em }
+.option:disabled { cursor: default }
+.option.ok { background: var(--ok); border-color: var(--ok-line) }
+.option.bad { background: var(--bad); border-color: var(--bad-line) }
+.feedback { margin: 14px 0 0; border-radius: 14px; padding: 13px 15px; font-size: 14.5px; line-height: 1.5; background: var(--face) }
+.feedback p { margin: 0 0 6px }
+.feedback .credit { margin-top: 6px }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px }
+.score { font-family: var(--display); font-size: clamp(40px, 10vw, 60px); color: var(--green); margin: 0; line-height: 1 }
+.miss { margin: 12px 0 0; padding-left: 18px; font-size: 14.5px; line-height: 1.55 }
+/* pairs */
+.pairs { display: grid; gap: 12px }
+.pair { border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; background: var(--paper); display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px 12px; align-items: center }
+.pair .a { font-weight: 700; font-size: 15px; line-height: 1.3 }
+.pair .b { font-weight: 700; font-size: 15px; line-height: 1.3; text-align: right; color: var(--bad-line) }
+.pair small { display: block; font: 700 10.5px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px }
+.pair .vs { width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: var(--on-green); display: flex; align-items: center; justify-content: center; font-weight: 700 }
+.pair .how { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); text-align: center; border-top: 1px dashed var(--line); padding-top: 7px; line-height: 1.45 }
+footer { font-size: 12.5px; color: var(--muted); line-height: 1.55; text-align: center }
+footer a { color: inherit }
+@media (max-width: 420px) { .row { grid-template-columns: 1fr } .pair { grid-template-columns: 1fr } .pair .b { text-align: left } .pair .vs { display: none } }
+</style></head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">НМТ-2027 · Тема 5 · 1340–1569</div>
+    <h1>Пам’ятки 1340–1569</h1>
+    <p class="subtitle">13 пам’яток програми НМТ. Фото чорно-білі — як на тесті. Чия земля, як упізнати й де пастка.</p>
+  </header>
+  <nav class="tabs" aria-label="Режими">
+    <button type="button" data-v="kartky" aria-pressed="true">Картки</button>
+    <button type="button" data-v="test" aria-pressed="false">Тест НМТ</button>
+    <button type="button" data-v="pary" aria-pressed="false">Не сплутай</button>
+  </nav>
+
+  <section class="panel" id="v-kartky">
+    <h2>Подивись на фото — назви — переверни</h2>
+    <p class="lead">Натисни на картку, щоб перевернути. Колір мітки — держава, у складі якої були ці землі.</p>
+    <div class="legend" id="legend"></div>
+    <div class="grid" id="grid"></div>
+    <p class="hint">Ікони 10 і 11 тут подано описом: їхніх вільних фото у Wikimedia Commons немає. Як вони виглядають, дивіться на картках у Telegram-групі.</p>
+  </section>
+
+  <section class="panel" id="v-test" hidden>
+    <div id="quiz">
+      <div class="topline"><span id="qpos"></span><span id="qscore"></span></div>
+      <div class="progress"><div id="qbar"></div></div>
+      <div class="qph" id="qph"></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="options" id="opts"></div>
+      <div class="feedback" id="fb" hidden></div>
+      <button class="primary" id="next" type="button" style="margin-top:14px" hidden>Далі</button>
+    </div>
+    <div id="result" hidden>
+      <h2>Результат</h2>
+      <p class="score" id="rscore"></p>
+      <p class="lead" id="rnote" style="margin-top:10px"></p>
+      <ol class="miss" id="rmiss"></ol>
+      <div class="row"><button class="primary" id="again" type="button">Ще раз — усі 13</button><button class="secondary" id="again-miss" type="button">Лише помилки</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="v-pary" hidden>
+    <h2>Шість пар-пасток</h2>
+    <p class="lead">Ліворуч — Тема 5, праворуч — схоже, але з іншої теми. Під парою — за чим відрізнити.</p>
+    <div class="pairs" id="pairs"></div>
+  </section>
+
+  <footer>
+    Фото — Wikimedia Commons, автори й ліцензії вказано під кожним фото. Ікони XIV–XVI ст. — суспільне надбання.<br>
+    Інші тренажери: <a href="lytovsko-polska-doba.html">Литовсько-польська доба</a> · <a href="daty-nmt-2027.html">Дати НМТ-2027</a> · <a href="mapa-ukrainski-zemli-xiv-xvi.html">Карта XIV–XVI ст.</a>
+  </footer>
+</main>
+<script>
+const C = 'https://commons.wikimedia.org/wiki/';
+const F = f => C + 'Special:FilePath/' + f + '?width=900';
+const ST = {
+  POL: ['Польське королівство', '#C0392B'], VKL: ['Велике князівство Литовське', '#2E7D4F'], HUN: ['Угорське королівство', '#6D4C9F'],
+  MOL: ['Молдавське князівство', '#C47A1E'], GEN: ['Генуезька республіка', '#1F6FAE'], KRY: ['Кримське ханство', '#7A7A1C']
+};
+// n, назва, дата, держава, місце, чия земля, як упізнати, пастка, фото (Commons) | опис, автор фото, ліцензія, сторінка файлу
+const M = [
+  {n:1, t:'Вірменський собор у Львові', d:'1363 р.', st:'POL', place:'Львів', gov:'Польське королівство (Галичину захопив Казимир III)',
+   rec:'невеликий кам’яний храм; купол на круглому барабані з конусним дахом; галереї, дворик', trap:'Львів — багатонаціональне місто. ≠ Успенська церква (Тема 7).',
+   img:'Ukraine-Lviv-Armenian_Church-14.jpg', by:'Alex Zelenko', lic:'CC BY-SA 4.0'},
+  {n:2, t:'Костел святого Варфоломія в Дрогобичі', d:'1392 р. — XV ст.', st:'POL', place:'Дрогобич', gov:'Польське королівство',
+   rec:'червона цегла й камінь, стрілчасті вікна, контрфорси; поруч — вежа-дзвіниця, колишня оборонна', trap:'Місто — Дрогобич, не Львів. Готика — латинський стиль, слід влади Польщі.',
+   img:'%D0%94%D1%80%D0%BE%D0%B3%D0%BE%D0%B1%D0%B8%D1%87_.%D0%9A%D0%BE%D1%81%D1%82%D0%B5%D0%BB_%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE_%D0%92%D0%B0%D1%80%D1%84%D0%BE%D0%BB%D0%BE%D0%BC%D1%96%D1%8F_%28%D0%94%D1%80%D0%BE%D0%B3%D0%BE%D0%B1%D0%B8%D1%87%29.JPG', by:'Neovitaha777', lic:'CC BY-SA 4.0'},
+  {n:3, t:'Верхній замок (замок Любарта) у Луцьку', d:'друга пол. XIV — XV ст.', st:'VKL', place:'Луцьк, Волинь', gov:'Велике князівство Литовське (Любарт, згодом Вітовт)',
+   rec:'мури з червоної цегли; три вежі — В’їзна, Стирова, Владича; В’їзна вежа — на банкноті 200 грн', trap:'Луцький замок (цегла, Тема 5) ≠ Острозький замок із Круглою вежею (Тема 6).',
+   img:'Lubart%27s_Castle_P1070989.jpg', by:'Posterrr', lic:'CC BY-SA 4.0'},
+  {n:4, t:'Кам’янець-Подільська фортеця', d:'XIV–XVI ст.', st:'VKL', st2:'POL', place:'Кам’янець-Подільський, над каньйоном Смотрича', gov:'спершу князі Коріатовичі (ВКЛ), з 1430-х рр. — Польське королівство',
+   rec:'вежі з високими конусними дахами («шоломи»), фортеця на скелі, міст через каньйон', trap:'≠ Хотин: у Кам’янці багато веж із «шоломами» над каньйоном, у Хотині — суцільні високі мури над Дністром.',
+   img:'Kamianets-Podilskyi_Castle_P1840618.jpg', by:'', lic:''},
+  {n:5, t:'Хотинська фортеця', d:'XIII–XVI ст.', st:'MOL', place:'Хотин, правий берег Дністра', gov:'Молдавське князівство (головні мури — XV ст.)',
+   rec:'високі суцільні мури з вежами; на стінах — візерунок із червоної цегли', trap:'Будівля — Тема 5, а Хотинська війна 1621 р. (П. Сагайдачний) — уже Тема 7.',
+   img:'Khotyn_Fortress.jpg', by:'Сергій Криниця', lic:'CC BY-SA 3.0'},
+  {n:6, t:'Покровська церква-фортеця в Сутківцях', d:'1476 р.', st:'POL', place:'с. Сутківці, Поділля', gov:'Польське королівство (Подільське воєводство)',
+   rec:'білений приземкуватий храм із чотирма заокругленими виступами (апсидами), бійниці під дахом', trap:'Дата за програмою — 1476 р. (у деяких довідниках — 1467). «Церква-фортеця» = бійниці й товсті мури.',
+   img:'Church_of_the_Protection_of_the_Theotokos%2C_Sutkivci.jpg', by:'Вадим Войтик', lic:'CC BY-SA 3.0'},
+  {n:7, t:'Замок Паланок у Мукачеві', d:'XIV–XVII ст.', st:'HUN', place:'Мукачево, Закарпаття', gov:'Угорське королівство; наприкінці XIV ст. — володіння Федора Коріатовича',
+   rec:'білі мури й червоні дахи на вершині стрімкої гори', trap:'Закарпаття — під владою Угорщини, не ВКЛ і не Польщі.',
+   img:'Palanok%20Castle%20in%20Mukachevo%20%28Main%20view%29.jpg', by:'', lic:''},
+  {n:8, t:'Генуезька фортеця в Судаку', d:'XIV–XV ст.', st:'GEN', place:'Судак, Крим', gov:'Генуезька республіка (колонія Солдайя); 1475 р. — захоплення Османами',
+   rec:'зубчасті мури з вежами на скелястій горі над морем; на вершині — Дозорна (Дівоча) вежа', trap:'Судак (генуезці, середньовіччя) ≠ Херсонес (античне місто, Тема 2).',
+   img:'Sudak%2C_Crimea%2C_The_Genoese_Fortress.jpg', by:'Vyacheslav Argenberg', lic:'CC BY 4.0'},
+  {n:9, t:'Ханський палац у Бахчисараї', d:'XVI–XVIII ст.', st:'KRY', place:'Бахчисарай, Крим', gov:'Кримське ханство (династія Гіреїв)',
+   rec:'палац у східному стилі, мінарети мечеті, дворики з фонтанами', trap:'Палац — XVI ст., а «Фонтан сліз» — 1764 р.; тому в програмі «XVI–XVIII ст.».',
+   img:'Bakhchysarai_04-14_img08_Palace_from_the_street.jpg', by:'A.Savin', lic:'CC BY-SA 3.0'},
+  {n:10, t:'Ікона «Святий Юрій Змієборець» із Станилі', d:'дати в програмі немає', st:'POL', place:'с. Станиля біля Дрогобича', gov:'Польське королівство (Галичина)',
+   rec:'вершник у червоному плащі на чорному коні вражає списом змія', trap:'Тема 5, а не Галицько-Волинська держава. ≠ скульптура Юрія Змієборця Й. Пінзеля (XVIII ст., Тема 11).',
+   desc:'Ікона: вершник у червоному плащі на чорному коні вражає списом змія. Галичина.'},
+  {n:11, t:'Ікона Богородиці з пророками з Підгородців', d:'дати в програмі немає', st:'POL', place:'с. Підгородці, Сколівщина', gov:'Польське королівство (Галичина)',
+   rec:'у центрі — Богородиця з Немовлям на руці (Одигітрія), на полях — постаті пророків', trap:'«Пророки на полях» = Підгородці. ≠ Вишгородська (Тема 3), Холмська й Дорогобузька (Тема 4).',
+   desc:'Ікона: у центрі — Богородиця з Немовлям на руці, на полях — постаті пророків.'},
+  {n:12, t:'Церква Зішестя Святого Духа в Потеличі', d:'1502 р.', st:'POL', place:'с. Потелич біля Рави-Руської', gov:'Польське королівство (Белзьке воєводство)',
+   rec:'дерев’яна тризрубна церква; високі дахи, вкриті ґонтом; з 2013 р. — у Списку ЮНЕСКО', trap:'Єдина дерев’яна споруда серед пам’яток Теми 5.',
+   img:'%D0%A6%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%A1%D0%B2.%D0%94%D1%83%D1%85%D0%B0_(%D0%9F%D0%BE%D1%82%D0%B5%D0%BB%D0%B8%D1%87).JPG', by:'', lic:''},
+  {n:13, t:'Олексій Горошкович. Ікона «Успіння Богородиці»', d:'1547 р.', st:'POL', place:'Перемишльщина: ікона з церкви в с. Смільник', gov:'Польське королівство (Руське воєводство)',
+   rec:'Богородиця на смертному ложі, довкола — апостоли; у центрі Христос тримає її душу (немовля в пеленах); угорі — круглі хмаринки з апостолами', trap:'Мнемоніка: Горошкович — «горошини»-хмаринки. Рідкісний випадок, коли відоме ім’я іконописця.',
+   img:'%D0%86%D0%BA%D0%BE%D0%BD%D0%B0_%D0%A3%D1%81%D0%BF%D1%96%D0%BD%D0%BD%D1%8F_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%96_%D0%B0%D0%B2%D1%82%D0%BE%D1%80%D1%81%D1%82%D0%B2%D0%B0_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D1%96%D1%8F_%D0%93%D0%BE%D1%80%D0%BE%D1%88%D0%BA%D0%BE%D0%B2%D0%B8%D1%87%D0%B0_%D1%96%D0%B7_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B8_%D1%83_%D0%A1%D0%BC%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D1%83_%D0%BD%D0%B0%D0%B4_%D0%A1%D1%8F%D0%BD%D0%BE%D0%BC%2C_%D1%81%D0%B5%D1%80%D0%B5%D0%B4%D0%B8%D0%BD%D0%B0_XVI_%D1%81%D1%82.jpg', by:'Олексій Горошкович', lic:'суспільне надбання'}
+];
+// Варіанти А–Г в стилі НМТ; правильна відповідь — номер пам'ятки
+const Q = {
+  1:['Успенська церква у Львові','Вірменський собор у Львові','Церква Зішестя Св. Духа в Потеличі','Костел св. Варфоломія в Дрогобичі'],
+  2:['Вірменський собор у Львові','Верхній замок (Любарта) в Луцьку','Костел св. Варфоломія в Дрогобичі','Покровська церква в Сутківцях'],
+  3:['Верхній замок (Любарта) в Луцьку','Острозький замок','Хотинська фортеця','Замок Паланок у Мукачеві'],
+  4:['Хотинська фортеця','Генуезька фортеця в Судаку','Замок Паланок у Мукачеві','Кам’янець-Подільська фортеця'],
+  5:['Кам’янець-Подільська фортеця','Хотинська фортеця','Верхній замок (Любарта) в Луцьку','Генуезька фортеця в Судаку'],
+  6:['Покровська церква-фортеця в Сутківцях','Церква Зішестя Св. Духа в Потеличі','Вірменський собор у Львові','Костел св. Варфоломія в Дрогобичі'],
+  7:['Хотинська фортеця','Верхній замок (Любарта) в Луцьку','Замок Паланок у Мукачеві','Кам’янець-Подільська фортеця'],
+  8:['Херсонес Таврійський','Хотинська фортеця','Замок Паланок у Мукачеві','Генуезька фортеця в Судаку'],
+  9:['Генуезька фортеця в Судаку','Ханський палац у Бахчисараї','Вірменський собор у Львові','Херсонес Таврійський'],
+  10:['Ікона «Юрій Змієборець» із Станилі','Скульптура Юрія Змієборця Й. Пінзеля','«Успіння Богородиці» О. Горошковича','Богородиця з пророками з Підгородців'],
+  11:['Вишгородська ікона Богородиці','Холмська ікона Богородиці','Богородиця з пророками з Підгородців','«Успіння Богородиці» О. Горошковича'],
+  12:['Покровська церква в Сутківцях','Церква Зішестя Св. Духа в Потеличі','Вірменський собор у Львові','Костел св. Варфоломія в Дрогобичі'],
+  13:['Ікона «Юрій Змієборець» із Станилі','Богородиця з пророками з Підгородців','Холмська ікона Богородиці','«Успіння Богородиці» О. Горошковича']
+};
+const ANS = {1:1,2:2,3:0,4:3,5:1,6:0,7:2,8:3,9:1,10:0,11:2,12:1,13:3};
+const PAIRS = [
+  ['Кам’янець-Подільська фортеця','Хотинська фортеця','Тема 5 теж!','вежі з «шоломами» над каньйоном ↔ суцільні мури над Дністром'],
+  ['Верхній замок у Луцьку','Острозький замок, Кругла вежа','Тема 6','цегляні мури, три вежі ↔ масивна кругла вежа з аттиком'],
+  ['Юрій Змієборець: ікона зі Станилі','Юрій Змієборець: скульптура Й. Пінзеля','Тема 11','ікона на дошці ↔ скульптура на фасаді собору св. Юра'],
+  ['Генуезька фортеця в Судаку','Херсонес Таврійський','Тема 2','зубчасті мури на горі над морем ↔ античні колони й руїни'],
+  ['Вірменський собор у Львові (1363)','Ансамбль Успенської церкви','Тема 7','купол на барабані, галереї ↔ ренесанс і висока вежа Корнякта'],
+  ['Богородиця з пророками (Підгородці)','Вишгородська ікона','Тема 3','пророки на полях ↔ «щока до щоки», без полів']
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function chip(m) {
+  const a = ST[m.st], b = m.st2 && ST[m.st2];
+  return `<span class="st" style="background:${a[1]}">${a[0]}</span>` + (b ? ` <span class="st" style="background:${b[1]}">→ ${b[0]}</span>` : '');
+}
+function credit(m) {
+  if (!m.img) return '';
+  const who = m.by ? `${esc(m.by)}${m.lic ? ', ' + esc(m.lic) : ''}, ` : '';
+  return `<div class="credit">Фото: ${who}<a href="${C}File:${m.img}" target="_blank" rel="noopener">Wikimedia Commons</a></div>`;
+}
+function photo(m, cls) {
+  return m.img ? `<img src="${F(m.img)}" alt="${esc(m.t)}" loading="lazy">` : `<div class="desc">${esc(m.desc)}</div>`;
+}
+// legend + cards
+$('legend').innerHTML = Object.values(ST).map(s => `<span><i class="dot" style="background:${s[1]}"></i>${s[0]}</span>`).join('');
+$('grid').innerHTML = M.map(m => `
+<button class="flip" type="button" aria-pressed="false" aria-label="Картка ${m.n}: переверни, щоб побачити назву">
+  <div class="flip-card">
+    <div class="face"><div class="ph">${photo(m)}<span class="num">${m.n}</span></div>
+      <div class="front-foot"><span>Що це? <b>Чия земля?</b></span><span>↻</span></div></div>
+    <div class="face back"><h3>${m.n}. ${esc(m.t)}</h3><div class="date">${esc(m.d)} · ${esc(m.place)}</div>${chip(m)}
+      <p><b>Чия земля</b>${esc(m.gov)}</p><p><b>Як упізнати</b>${esc(m.rec)}</p><p class="trap"><b>Пастка</b>${esc(m.trap)}</p>${credit(m)}</div>
+  </div></button>`).join('');
+$('grid').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const b = e.target.closest('.flip'); if (!b) return;
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+});
+$('pairs').innerHTML = PAIRS.map(p => `<div class="pair"><div class="a"><small>Тема 5</small>${esc(p[0])}</div><div class="vs">≠</div><div class="b"><small>${esc(p[2])}</small>${esc(p[1])}</div><div class="how">${esc(p[3])}</div></div>`).join('');
+// test
+const L = 'АБВГ';
+let order = [], qi = 0, score = 0, miss = [];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function start(list) { order = shuffle(list); qi = 0; score = 0; miss = []; $('result').hidden = true; $('quiz').hidden = false; show(); }
+function show() {
+  const m = M.find(x => x.n === order[qi]);
+  $('qpos').textContent = `Завдання ${qi + 1} з ${order.length}`; $('qscore').textContent = `Правильно: ${score}`;
+  $('qbar').style.width = (qi / order.length * 100) + '%';
+  $('qph').innerHTML = photo(m);
+  $('qtext').textContent = m.img ? 'Яку пам’ятку зображено?' : 'Яку пам’ятку описано?';
+  const right = Q[m.n][ANS[m.n]];
+  const opts = shuffle(Q[m.n]);
+  $('opts').innerHTML = opts.map((o, i) => `<button class="option" type="button" data-ok="${o === right ? 1 : 0}"><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`).join('');
+  $('fb').hidden = true; $('next').hidden = true;
+}
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.option'); if (!b || b.disabled) return;
+  const m = M.find(x => x.n === order[qi]); const ok = b.dataset.ok === '1';
+  [...$('opts').children].forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); });
+  if (ok) score++; else { b.classList.add('bad'); miss.push(m.n); }
+  $('fb').innerHTML = `<p><b>${ok ? '✓ Так!' : '✗ Ні.'}</b> ${esc(m.t)} — ${esc(m.d)}${m.d.endsWith('.') ? '' : '.'}</p><p>${chip(m)}</p><p><b>Як упізнати:</b> ${esc(m.rec)}.</p><p><b>Пастка:</b> ${esc(m.trap)}</p>${credit(m)}`;
+  $('fb').hidden = false; $('next').hidden = false; $('next').textContent = qi + 1 < order.length ? 'Далі' : 'Результат'; $('next').focus();
+  $('qscore').textContent = `Правильно: ${score}`;
+});
+$('next').addEventListener('click', () => { qi++; if (qi < order.length) show(); else finish(); });
+function finish() {
+  $('quiz').hidden = true; $('result').hidden = false;
+  $('rscore').textContent = `${score} / ${order.length}`;
+  $('rnote').textContent = miss.length ? 'Повтори ці пам’ятки на картках і пройди помилки ще раз:' : 'Без жодної помилки — усі 13 пам’яток упізнано!';
+  $('rmiss').innerHTML = miss.map(n => `<li>${esc(M.find(x => x.n === n).t)}</li>`).join('');
+  $('again-miss').hidden = !miss.length;
+}
+$('again').addEventListener('click', () => start(M.map(m => m.n)));
+$('again-miss').addEventListener('click', () => start(miss.slice()));
+// tabs + #hash
+const VIEWS = ['kartky', 'test', 'pary'];
+function view(v) {
+  if (!VIEWS.includes(v)) v = 'kartky';
+  VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'));
+  if (v === 'test' && !order.length) start(M.map(m => m.n));
+}
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  view(b.dataset.v); try { history.replaceState(null, '', '#' + b.dataset.v); } catch (err) {}
+});
+window.addEventListener('hashchange', () => view(location.hash.slice(1)));
+view(location.hash.slice(1));
+if (window.Telegram?.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
+</script>
+</body></html>
