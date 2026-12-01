@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Відлига: Україна 1953–1964</title>
+<style>
+/* 11 клас, розділ III «Відлига»: тест А–Г з поясненнями і картки дат. Стиль — як в інших тренажерах цього репозиторію. */
+:root {
+  --paper: #F4EFE3; --sheet: #FFFDF8; --ink: #23312C; --muted: #6B776F; --line: #E2D9C7;
+  --green: #284C40; --on-green: #FFFFFF; --gold: #A9803F; --gold-soft: #EFE5D1;
+  --face: #EFEBE1; --back: #E6EEE6; --back-line: #C6D7C8; --back-ink: #4D6E58;
+  --ok: #E2EEE4; --ok-line: #4F8068; --bad: #F7E5DF; --bad-line: #B86650; --track: #E7E0D2;
+  --photo: #2A2F2C;
+  --display: Georgia, 'Times New Roman', serif; --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121A17; --sheet: #18231F; --ink: #E6ECE7; --muted: #9DAAA2; --line: #2B3A34;
+  --green: #4E8C76; --on-green: #FFFFFF; --gold: #D2AE6C; --gold-soft: #2E2819;
+  --face: #1F2B27; --back: #1C2E26; --back-line: #2F4A3D; --back-ink: #9CC8AC;
+  --ok: #183A2B; --ok-line: #5FA884; --bad: #3D1F19; --bad-line: #D98670; --track: #2B3A34; --photo: #0D1311; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #121A17; --sheet: #18231F; --ink: #E6ECE7; --muted: #9DAAA2; --line: #2B3A34;
+  --green: #4E8C76; --on-green: #FFFFFF; --gold: #D2AE6C; --gold-soft: #2E2819;
+  --face: #1F2B27; --back: #1C2E26; --back-line: #2F4A3D; --back-ink: #9CC8AC;
+  --ok: #183A2B; --ok-line: #5FA884; --bad: #3D1F19; --bad-line: #D98670; --track: #2B3A34; --photo: #0D1311; color-scheme: dark; }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); }
+main { max-width: 860px; margin: 0 auto; padding-block: 24px 44px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px }
+header { text-align: center; padding-block: 12px 6px }
+.eyebrow { font: 600 11px var(--body); letter-spacing: .2em; color: var(--gold); text-transform: uppercase }
+h1 { font-family: var(--display); font-size: clamp(32px, 7.5vw, 52px); line-height: 1.02; margin: 14px 0 10px; text-wrap: balance }
+.subtitle { font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 60ch; margin: 0 auto }
+.panel { background: var(--sheet); border: 1px solid var(--line); border-radius: 20px; padding: 22px; min-width: 0 }
+h2 { font-family: var(--display); font-size: 25px; line-height: 1.15; margin: 4px 0 10px; text-wrap: balance }
+.lead { font-size: 15px; line-height: 1.55; color: var(--muted); margin: 0 0 16px }
+button { font: inherit; color: inherit }
+.primary, .secondary { border: 0; border-radius: 13px; padding: 14px 18px; font-weight: 600; font-size: 15px; cursor: pointer; width: 100% }
+.primary { background: var(--green); color: var(--on-green) }
+.secondary { background: var(--gold-soft); color: var(--ink) }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); padding-block: 8px }
+.tabs button { border: 1px solid var(--line); background: var(--sheet); border-radius: 12px; padding: 11px 8px; font-size: 14.5px; cursor: pointer; font-weight: 600 }
+.tabs button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-green) }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); margin: 0 0 14px }
+.legend span { display: inline-flex; align-items: center; gap: 5px }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px }
+.flip { perspective: 1100px; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; width: 100%; min-width: 0 }
+.flip-card { display: grid; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1) }
+.flip[aria-pressed="true"] .flip-card { transform: rotateY(180deg) }
+.face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; overflow: hidden; background: var(--face); border: 1px solid var(--line); display: flex; flex-direction: column }
+.face.back { transform: rotateY(180deg); background: var(--back); border-color: var(--back-line); padding: 14px 15px; gap: 7px }
+.ph { position: relative; min-height: 210px; flex: 1; background: var(--photo) }
+.ph img { position: absolute; inset: 0 }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.08) }
+.ph .desc { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 18px; color: #EDE6D6; font-family: var(--display); font-size: 16.5px; line-height: 1.45; text-align: center; font-style: italic }
+.num { position: absolute; left: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%; background: var(--sheet); color: var(--ink); font: 700 15px var(--body); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.3) }
+.front-foot { padding: 11px 14px; font-size: 13.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px }
+.front-foot b { color: var(--ink) }
+.back h3 { font-family: var(--display); font-size: 19px; line-height: 1.2; margin: 0; text-wrap: balance }
+.back .date { font-weight: 700; color: #A23B2A; font-size: 14.5px }
+:root[data-theme="dark"] .back .date { color: #E59A86 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .back .date { color: #E59A86 } }
+.st { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; width: fit-content }
+.back p { margin: 0; font-size: 13.5px; line-height: 1.45 }
+.back p b { font: 700 10.5px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--back-ink); margin-right: 4px }
+.back .trap { background: var(--bad); border-radius: 10px; padding: 7px 9px }
+.credit { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: auto }
+.credit a { color: inherit }
+.hint { font-size: 12.5px; color: var(--muted); text-align: center; margin: 12px 0 0 }
+/* test */
+.topline { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
+.progress { height: 7px; background: var(--track); border-radius: 10px; margin: 12px 0 16px; overflow: hidden }
+.progress div { height: 100%; width: 0; background: var(--gold); transition: width .3s }
+.qph { height: min(58vw, 380px); border-radius: 14px; overflow: hidden; background: var(--photo); position: relative; margin: 0 0 14px }
+.qph img { width: 100%; height: 100%; object-fit: contain; display: block; filter: grayscale(1) contrast(1.08) }
+.qph .desc { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 22px; color: #EDE6D6; font-family: var(--display); font-size: clamp(16px, 4.2vw, 20px); line-height: 1.5; text-align: center; font-style: italic }
+.qtext { font-family: var(--display); font-size: 21px; margin: 0 0 12px; line-height: 1.25 }
+.options { display: grid; gap: 10px }
+.option { width: 100%; text-align: left; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--sheet); font-size: 15px; line-height: 1.4; cursor: pointer; display: flex; gap: 10px; align-items: baseline }
+.option .l { font-family: var(--display); font-weight: 700; color: var(--gold); min-width: 1.2em }
+.option:disabled { cursor: default }
+.option.ok { background: var(--ok); border-color: var(--ok-line) }
+.option.bad { background: var(--bad); border-color: var(--bad-line) }
+.feedback { margin: 14px 0 0; border-radius: 14px; padding: 13px 15px; font-size: 14.5px; line-height: 1.5; background: var(--face) }
+.feedback p { margin: 0 0 6px }
+.feedback .credit { margin-top: 6px }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px }
+.score { font-family: var(--display); font-size: clamp(40px, 10vw, 60px); color: var(--green); margin: 0; line-height: 1 }
+.miss { margin: 12px 0 0; padding-left: 18px; font-size: 14.5px; line-height: 1.55 }
+/* pairs */
+.pairs { display: grid; gap: 12px }
+.pair { border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; background: var(--paper); display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px 12px; align-items: center }
+.pair .a { font-weight: 700; font-size: 15px; line-height: 1.3 }
+.pair .b { font-weight: 700; font-size: 15px; line-height: 1.3; text-align: right; color: var(--bad-line) }
+.pair small { display: block; font: 700 10.5px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px }
+.pair .vs { width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: var(--on-green); display: flex; align-items: center; justify-content: center; font-weight: 700 }
+.pair .how { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); text-align: center; border-top: 1px dashed var(--line); padding-top: 7px; line-height: 1.45 }
+footer { font-size: 12.5px; color: var(--muted); line-height: 1.55; text-align: center }
+footer a { color: inherit }
+@media (max-width: 420px) { .row { grid-template-columns: 1fr } .pair { grid-template-columns: 1fr } .pair .b { text-align: left } .pair .vs { display: none } }
+</style>
+<style>
+.dcard .face { min-height: 120px; padding: 16px 18px; justify-content: center; gap: 6px }
+.dcard .front { background: var(--face) }
+.dcard .yr { font-family: var(--display); font-size: clamp(26px, 6vw, 34px); color: var(--green); line-height: 1.1 }
+.dcard .hint2 { font-size: 12.5px; color: var(--muted) }
+.dcard .back p { font-size: 14.5px; line-height: 1.5 }
+.src { font-size: 13px; color: var(--muted); margin: 0 0 10px; line-height: 1.45 }
+.more { font-size: 14px; line-height: 1.6; margin: 14px 0 0 }
+.more a { color: var(--green) }
+</style></head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">11 клас · розділ III · посібник: Тема 28</div>
+    <h1>Відлига: Україна 1953–1964</h1>
+    <p class="subtitle">Уроки 33–40: смерть Сталіна, XX з’їзд, Крим-1954, реформи Хрущова, шістдесятники. Тест у форматі НМТ з поясненнями і картки дат.</p>
+  </header>
+  <nav class="tabs" aria-label="Режими" style="grid-template-columns:repeat(2,1fr)">
+    <button type="button" data-v="test" aria-pressed="true">Тест НМТ</button>
+    <button type="button" data-v="daty" aria-pressed="false">Дати</button>
+  </nav>
+
+  <section class="panel" id="v-test">
+    <div id="quiz">
+      <div class="topline"><span id="qpos"></span><span id="qscore"></span></div>
+      <div class="progress"><div id="qbar"></div></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="options" id="opts"></div>
+      <div class="feedback" id="fb" hidden></div>
+      <button class="primary" id="next" type="button" style="margin-top:14px" hidden>Далі</button>
+    </div>
+    <div id="result" hidden>
+      <h2>Результат</h2>
+      <p class="score" id="rscore"></p>
+      <p class="lead" id="rnote" style="margin-top:10px"></p>
+      <ol class="miss" id="rmiss"></ol>
+      <div class="row"><button class="primary" id="again" type="button">Ще раз — усі</button><button class="secondary" id="again-miss" type="button">Лише помилки</button></div>
+      <p class="more">Більше завдань: zno.osvita.ua, тема <a href="https://zno.osvita.ua/ukraine-history/tag-ukrayina_v_umovah_destalinizaciyi/" target="_blank" rel="noopener">«Україна в умовах десталінізації»</a>.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="v-daty" hidden>
+    <h2>Десять дат розділу</h2>
+    <p class="lead">Назви подію — потім натисни на картку.</p>
+    <div class="grid" id="dgrid"></div>
+  </section>
+
+  <footer>
+    Інші тренажери: <a href="daty-nmt-2027.html">Дати НМТ-2027</a> · <a href="pamiatky-1340-1569.html">Пам’ятки 1340–1569</a> · <a href="lytovsko-polska-doba.html">Литовсько-польська доба</a>
+  </footer>
+</main>
+<script>
+const Q = [{"q": "Хто з вересня 1953 р. очолив Комуністичну партію Радянського Союзу (перший секретар ЦК КПРС)?", "a": "Микита Хрущов", "d": ["Георгій Маленков", "Лаврентій Берія", "Леонід Брежнєв"], "e": "Маленков очолював уряд (Раду Міністрів СРСР), Берію заарештували в червні 1953 р. Брежнєв прийде до влади 1964 р."}, {"q": "Хто 1953 р. став першим секретарем ЦК Компартії України замість Л. Мельникова?", "a": "Олексій Кириченко", "d": ["Микола Підгорний", "Петро Шелест", "Володимир Щербицький"], "e": "О. Кириченко — 1953–1957 рр.; далі М. Підгорний (1957–1963), П. Шелест (1963–1972), В. Щербицький (1972–1989)."}, {"q": "Де 1954 р. спалахнуло повстання в’язнів, яке придушили із застосуванням танків?", "a": "у таборі Кенгір (Казахстан)", "d": ["у Норильську", "у Воркуті", "на Соловках"], "e": "Норильське й Воркутинське повстання — 1953 р.; Кенгірське — травень — червень 1954 р. Серед повсталих було багато українців — колишніх вояків УПА."}, {"q": "Доповідь «Про культ особи та його наслідки» М. Хрущов виголосив", "a": "на закритому засіданні XX з’їзду КПРС (лютий 1956 р.)", "d": ["на XXII з’їзді КПРС (1961 р.)", "на пленумі ЦК КПРС у жовтні 1964 р.", "на сесії Генеральної Асамблеї ООН (1960 р.)"], "e": "25 лютого 1956 р. Доповідь не публікували в СРСР до 1989 р., але її читали на партійних зборах. Після неї — масова реабілітація."}, {"q": "XXII з’їзд КПРС (1961 р.) запам’ятався", "a": "програмою «побудови комунізму» за 20 років і винесенням тіла Сталіна з Мавзолею", "d": ["засудженням культу особи Сталіна вперше", "рішенням про створення раднаргоспів", "ухваленням нової Конституції СРСР"], "e": "Культ особи вперше засудили на XX з’їзді (1956). Раднаргоспи — 1957 р., Конституція СРСР — 1977 р."}, {"q": "Для чого 1961 р. почали будувати Північно-Кримський канал?", "a": "щоб подати дніпровську воду на посушливі землі Криму", "d": ["щоб з’єднати Чорне й Азовське моря для флоту", "щоб осушити болота Присивашшя", "щоб постачати воду з Кубані"], "e": "Вода з Каховського водосховища дійшла до Криму 1963 р., канал добудували 1971 р. Це приклад господарських зв’язків, якими пояснювали передачу Криму до УРСР (1954)."}, {"q": "Лідер кримськотатарського національного руху, багаторазовий політв’язень радянських таборів —", "a": "Мустафа Джемілєв", "d": ["Номан Челебіджіхан", "Ісмаїл Гаспринський", "Рефат Чубаров"], "e": "Челебіджіхан — лідер Курултаю 1917–1918 рр.; Гаспринський — просвітник XIX ст., газета «Терджиман»; Чубаров — голова Меджлісу з 2013 р."}, {"q": "Освоєння цілинних і перелогових земель (з 1954 р.) — це", "a": "розорювання степів Казахстану, Сибіру й Алтаю, куди поїхали й тисячі молодих людей з УРСР", "d": ["осушення боліт Полісся", "будівництво каскаду ГЕС на Дніпрі", "переселення селян Західної України на Донбас"], "e": "Перші роки дали багато зерна, потім — ерозія ґрунтів і пилові бурі. Меліорація Полісся — пізніше, 1960–1980-ті рр."}, {"q": "Що сталося з машинно-тракторними станціями (МТС) 1958 р.?", "a": "їх ліквідували, а техніку колгоспи мусили викупити", "d": ["їх передали раднаргоспам", "їх перетворили на радгоспи", "їх уперше створили в кожному районі"], "e": "Колгоспи отримали техніку, але багато з них залізли в борги, а ремонтувати машини не було кому."}, {"q": "Кукурудзяна кампанія М. Хрущова — це", "a": "примусове розширення посівів кукурудзи, зокрема там, де вона погано росла", "d": ["закупівля зерна за кордоном після неврожаю 1963 р.", "державна програма зрошення півдня України", "передача присадибних ділянок колгоспникам"], "e": "Хрущов називав кукурудзу «королевою полів», а 1959 р. побував на фермах США. Закупівлі зерна за кордоном після неврожаю 1963 р. — це вже наслідок провалу аграрної політики."}, {"q": "Масове будівництво типових п’ятиповерхівок («хрущовок») після 1957 р. мало розв’язати", "a": "житлову кризу: переселити людей із бараків і комуналок в окремі квартири", "d": ["нестачу робочих місць у містах", "проблему біженців після депортацій", "перенаселення сіл"], "e": "Квартири були тісні й одноманітні, зате окремі. Мільйони сімей уперше мали власне житло."}, {"q": "Освітня реформа 1958–1959 рр. запровадила обов’язкову", "a": "восьмирічну освіту", "d": ["семирічну освіту", "десятирічну освіту", "дев’ятирічну освіту"], "e": "Замість обов’язкової семирічки — восьмирічка; повна середня школа стала 11-річною з виробничим навчанням (з 1964–1966 рр. знову 10 років)."}, {"q": "Клуб творчої молоді «Сучасник», один із центрів шістдесятництва, діяв у", "a": "Києві", "d": ["Львові", "Харкові", "Одесі"], "e": "У Києві — «Сучасник» (Лесь Танюк, Алла Горська, Іван Драч та ін.), у Львові — клуб «Пролісок»."}, {"q": "Хто з шістдесятників — авторка історичного роману у віршах «Маруся Чурай»?", "a": "Ліна Костенко", "d": ["Алла Горська", "Ірина Калинець", "Надія Світлична"], "e": "Роман написано 1973 р., видано 1979 р., 1987 р. — Шевченківська премія. Горська — художниця, Калинець і Світлична — учасниці правозахисного руху."}, {"q": "4 вересня 1965 р. на прем’єрі фільму «Тіні забутих предків» у київському кінотеатрі «Україна» І. Дзюба, В. Чорновіл, В. Стус", "a": "виступили проти арештів української інтелігенції", "d": ["вимагали дозволу на показ фільму в Москві", "зібрали підписи за реабілітацію С. Параджанова", "оголосили про створення Української Гельсінської групи"], "e": "Це перша публічна акція протесту проти арештів 1965 р. Учасників звільнили з роботи й навчання. УГГ постане лише 1976 р."}, {"q": "Самвидав — це", "a": "тексти, які люди передруковували й поширювали самі, без цензури", "d": ["видання українських емігрантів за кордоном", "державне видавництво для молодих авторів", "газети, які видавали раднаргоспи"], "e": "Видане за кордоном і таємно ввезене до СРСР називали «тамвидавом». За зберігання самвидаву могли засудити."}, {"q": "Коли М. Хрущова усунули з усіх посад?", "a": "у жовтні 1964 р.", "d": ["у березні 1953 р.", "у лютому 1956 р.", "у жовтні 1961 р."], "e": "Пленум ЦК КПРС у жовтні 1964 р.; першим секретарем став Л. Брежнєв. 1953 р. — смерть Сталіна, 1956 р. — XX з’їзд, 1961 р. — XXII з’їзд."}, {"q": "Що з переліченого — приклад автономії особистості?", "a": "людина сама ухвалює рішення про власне життя й відповідає за них", "d": ["держава визначає, де людині працювати після навчання", "громада вирішує за людину, з ким їй товаришувати", "партійні збори схвалюють вибір професії"], "e": "Автономія особистості — право й здатність людини самій визначати своє життя в межах закону. За радянської доби держава й партія обмежували її: розподіл після навчання, контроль за поглядами."}];
+const DATES = [["березень 1953", "смерть Й. Сталіна; початок «відлиги»"], ["1953–1954", "повстання в’язнів у таборах (Норильськ, Воркута, Кенгір)"], ["лютий 1954", "входження Кримської області до складу УРСР (указ 19.02.1954)"], ["1956", "XX з’їзд КПРС: засудження культу особи"], ["1957", "раднаргоспи замість галузевих міністерств"], ["1958–1959", "освітня реформа: обов’язкова восьмирічка; закон 1959 р., стаття 9"], ["1959", "Українська робітничо-селянська спілка (Л. Лук’яненко); КТМ «Сучасник» у Києві"], ["1961", "XXII з’їзд КПРС: програма «побудови комунізму»"], ["жовтень 1964", "усунення М. Хрущова; до влади приходить Л. Брежнєв"], ["1965", "перша хвиля арештів шістдесятників; протест у кінотеатрі «Україна»"]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L = 'АБВГ';
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let order = [], qi = 0, score = 0, miss = [];
+function start(list) { order = shuffle(list); qi = 0; score = 0; miss = []; $('result').hidden = true; $('quiz').hidden = false; show(); }
+function show() {
+  const q = Q[order[qi]];
+  $('qpos').textContent = `Завдання ${qi + 1} з ${order.length}`; $('qscore').textContent = `Правильно: ${score}`;
+  $('qbar').style.width = (qi / order.length * 100) + '%';
+  $('qtext').textContent = q.q;
+  const opts = shuffle([q.a, ...q.d]);
+  $('opts').innerHTML = opts.map((o, i) => `<button class="option" type="button" data-ok="${o === q.a ? 1 : 0}"><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`).join('');
+  $('fb').hidden = true; $('next').hidden = true;
+}
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.option'); if (!b || b.disabled) return;
+  const q = Q[order[qi]]; const ok = b.dataset.ok === '1';
+  [...$('opts').children].forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); });
+  if (ok) score++; else { b.classList.add('bad'); miss.push(order[qi]); }
+  $('fb').innerHTML = `<p><b>${ok ? '✓ Так!' : '✗ Ні.'}</b> Правильно: ${esc(q.a)}.</p><p>${esc(q.e)}</p>`;
+  $('fb').hidden = false; $('next').hidden = false; $('next').textContent = qi + 1 < order.length ? 'Далі' : 'Результат'; $('next').focus();
+  $('qscore').textContent = `Правильно: ${score}`;
+});
+$('next').addEventListener('click', () => { qi++; if (qi < order.length) show(); else finish(); });
+function finish() {
+  $('quiz').hidden = true; $('result').hidden = false;
+  $('rscore').textContent = `${score} / ${order.length}`;
+  $('rnote').textContent = miss.length ? 'Повтори ці питання — і пройди помилки ще раз:' : 'Без жодної помилки!';
+  $('rmiss').innerHTML = miss.map(i => `<li>${esc(Q[i].q)} — <b>${esc(Q[i].a)}</b></li>`).join('');
+  $('again-miss').hidden = !miss.length;
+}
+$('again').addEventListener('click', () => start(Q.map((_, i) => i)));
+$('again-miss').addEventListener('click', () => start(miss.slice()));
+$('dgrid').innerHTML = DATES.map(([y, t]) => `
+<button class="flip dcard" type="button" aria-pressed="false" aria-label="${esc(y)}: переверни, щоб побачити подію">
+  <div class="flip-card"><div class="face front"><div class="yr">${esc(y)}</div><div class="hint2">Що сталося? ↻</div></div>
+  <div class="face back"><div class="yr" style="font-size:20px">${esc(y)}</div><p>${esc(t)}</p></div></div></button>`).join('');
+$('dgrid').addEventListener('click', e => { const b = e.target.closest('.flip'); if (!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+const VIEWS = ['test', 'daty'];
+function view(v) {
+  if (!VIEWS.includes(v)) v = 'test';
+  VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; view(b.dataset.v); try { history.replaceState(null, '', '#' + b.dataset.v); } catch (err) {} });
+window.addEventListener('hashchange', () => view(location.hash.slice(1)));
+view(location.hash.slice(1));
+start(Q.map((_, i) => i));
+if (window.Telegram?.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
+</script>
+</body></html>
