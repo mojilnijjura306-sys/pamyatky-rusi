@@ -134,8 +134,16 @@ function renderCard(){
  document.getElementById("question").textContent=item.q;
  document.getElementById("answerText").textContent=item.e;
  let photo=document.getElementById("cardPhoto"),credit=document.getElementById("photoCredit");
- photo.style.display="block";photo.src=item.img||"";photo.alt=item.t;
- photo.onerror=function(){photo.style.display="none"};
+ photo.style.display="block";photo.alt=item.t;photo.loading="eager";photo.decoding="async";
+ photo.onerror=function(){
+  if(!photo.dataset.directTried && item.img){
+   photo.dataset.directTried="1";photo.src=item.img;return;
+  }
+  photo.style.display="none";
+  credit.innerHTML='Зображення тимчасово недоступне. <a href="'+(item.source||"https://commons.wikimedia.org/")+'" target="_blank" rel="noopener">Відкрити джерело Wikimedia Commons</a>';
+ };
+ photo.dataset.directTried="";
+ photo.src=item.img ? "https://images.weserv.nl/?url="+encodeURIComponent(item.img) : "";
  credit.innerHTML=item.source?'Джерело зображення: <a href="'+item.source+'" target="_blank" rel="noopener">Wikimedia Commons</a>':"";
  document.getElementById("flipCard").classList.remove("flipped");
  document.getElementById("flipHint").textContent="Обери відповідь — картка перевернеться й відкриє пояснення";
